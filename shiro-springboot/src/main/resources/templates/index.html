@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xml:th="http://www.thymeleaf.org" xmlns:th="http://www.w3.org/1999/xhtml"
+      xmlns:shiro="http://www.thymeleaf.org/thymeleaf-extras-shiro">
+<head>
+    <meta charset="UTF-8">
+    <title>首页</title>
+</head>
+<body>
+<h1>首页</h1>
+<div th:if="${session.loginUser==null}">
+    <a th:href="@{/toLogin}">登录</a>
+</div>
+<p th:text="${msg}"></p>
+<hr>
+<div shiro:hasPermission="user:add">
+    <a th:href="@{/user/add}">用户添加</a><br>
+</div>
+<div shiro:hasPermission="user:update">
+    <a th:href="@{/user/update}">用户修改</a>
+</div>
+
+</body>
+</html>
